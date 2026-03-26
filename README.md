@@ -2,6 +2,8 @@
 
 A lightweight sales dashboard built in plain HTML, CSS, and JavaScript to cover three core outcomes:
 
+- Live site: [GitHub Pages](https://sumayiar.github.io/Sales-Performance-Analytics-Dashboard/)
+
 - Build KPI dashboards to track revenue, growth, and customer trends
 - Analyze sales data to identify high-performing regions and revenue drivers
 - Deliver insights that support strategic business decisions
