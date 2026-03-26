@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Performance Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="panel hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Sales Performance Analytics Dashboard</p>
+          <h1>Track revenue, decode growth, and turn customer signals into strategy.</h1>
+          <p class="lede">
+            This dashboard combines executive KPIs, regional performance analysis, and
+            revenue-driver insights across a sample sales portfolio from July 2025 through
+            February 2026.
+          </p>
+          <div id="hero-highlights" class="highlight-row"></div>
+        </div>
+
+        <aside class="control-card">
+          <p class="control-label">Focus view</p>
+          <label class="visually-hidden" for="region-filter">Filter dashboard by region</label>
+          <select id="region-filter"></select>
+          <p id="control-caption" class="control-caption"></p>
+        </aside>
+      </header>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">KPI Dashboard</p>
+            <h2>Revenue, growth, and customer trends at a glance</h2>
+          </div>
+        </div>
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </section>
+
+      <section class="visual-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Revenue Trend</p>
+              <h3>Monthly revenue momentum</h3>
+            </div>
+            <p id="revenue-caption" class="panel-caption"></p>
+          </div>
+          <div id="revenue-chart" class="chart"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Customer Trend</p>
+              <h3>New vs. returning customers</h3>
+            </div>
+            <div class="legend">
+              <span><i class="legend-swatch new"></i>New</span>
+              <span><i class="legend-swatch returning"></i>Returning</span>
+            </div>
+          </div>
+          <div id="customer-chart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="analysis-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Regional Analysis</p>
+              <h3>High-performing regions and growth pockets</h3>
+            </div>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Revenue</th>
+                  <th>Growth</th>
+                  <th>Customers</th>
+                  <th>Avg. Deal</th>
+                  <th>Gross Profit</th>
+                </tr>
+              </thead>
+              <tbody id="region-table"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Revenue Drivers</p>
+              <h3>Channel and category mix</h3>
+            </div>
+          </div>
+
+          <div class="driver-grid">
+            <div>
+              <p class="driver-label">Channel contribution</p>
+              <div id="channel-drivers" class="driver-list"></div>
+            </div>
+            <div>
+              <p class="driver-label">Category contribution</p>
+              <div id="category-drivers" class="driver-list"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Strategic Decisions</p>
+            <h2>Insights to guide the next move</h2>
+          </div>
+          <p class="section-note">
+            These insights are generated directly from the dashboard metrics to support
+            prioritization, investment, and go-to-market decisions.
+          </p>
+        </div>
+        <div id="insight-grid" class="insight-grid"></div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
