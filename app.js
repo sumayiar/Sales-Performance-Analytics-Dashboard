@@ -128,11 +128,17 @@ const salesData = buildSalesData();
 
 const regionFilter = document.querySelector("#region-filter");
 const controlCaption = document.querySelector("#control-caption");
+const viewStatus = document.querySelector("#view-status");
 const heroHighlights = document.querySelector("#hero-highlights");
 const kpiGrid = document.querySelector("#kpi-grid");
 const revenueCaption = document.querySelector("#revenue-caption");
 const revenueChart = document.querySelector("#revenue-chart");
+const revenueSummary = document.querySelector("#revenue-summary");
+const revenueData = document.querySelector("#revenue-data");
 const customerChart = document.querySelector("#customer-chart");
+const customerSummary = document.querySelector("#customer-summary");
+const customerData = document.querySelector("#customer-data");
+const regionTableCaption = document.querySelector("#region-table-caption");
 const regionTable = document.querySelector("#region-table");
 const channelDrivers = document.querySelector("#channel-drivers");
 const categoryDrivers = document.querySelector("#category-drivers");
@@ -164,7 +170,7 @@ function renderDashboard() {
 
   const monthlySummary = summarizeBy(filteredRecords, "monthLabel", monthDefinitions.map((month) => month.label));
   const overallSummary = buildOverallSummary(filteredRecords, monthlySummary);
-  const regionalSummary = buildRegionalSummary();
+  const regionalSummary = buildRegionalSummary(filteredRecords);
   const channelSummary = buildDimensionSummary(filteredRecords, "channel");
   const categorySummary = buildDimensionSummary(filteredRecords, "category");
 
@@ -172,12 +178,21 @@ function renderDashboard() {
     state.region === "All Regions"
       ? "Showing the full portfolio across July 2025 to February 2026."
       : `Showing the ${state.region} view across July 2025 to February 2026.`;
+  viewStatus.textContent = buildViewStatus(overallSummary, regionalSummary);
+  regionTableCaption.textContent =
+    state.region === "All Regions"
+      ? "Revenue, growth, and gross profit by region across the full portfolio."
+      : `Revenue, growth, and gross profit for ${state.region} from July 2025 through February 2026.`;
 
   heroHighlights.innerHTML = buildHeroHighlights(overallSummary, channelSummary, categorySummary);
   kpiGrid.innerHTML = buildKpiCards(overallSummary);
   revenueCaption.textContent = `Revenue climbed ${formatPercent(overallSummary.growth)} over the period.`;
   revenueChart.innerHTML = buildRevenueChart(monthlySummary);
+  revenueSummary.textContent = buildRevenueSummary(monthlySummary);
+  revenueData.innerHTML = buildRevenueDataTable(monthlySummary);
   customerChart.innerHTML = buildCustomerChart(monthlySummary);
+  customerSummary.textContent = buildCustomerSummary(monthlySummary);
+  customerData.innerHTML = buildCustomerDataTable(monthlySummary);
   regionTable.innerHTML = buildRegionRows(regionalSummary);
   channelDrivers.innerHTML = buildDriverCards(channelSummary, "teal");
   categoryDrivers.innerHTML = buildDriverCards(categorySummary, "accent");
@@ -299,14 +314,20 @@ function buildOverallSummary(records, monthlySummary) {
   };
 }
 
-function buildRegionalSummary() {
-  return regionDefinitions
-    .map((region) => {
-      const records = salesData.filter((record) => record.region === region.name);
-      const monthlySummary = summarizeBy(records, "monthLabel", monthDefinitions.map((month) => month.label));
-      const revenue = sum(records, "revenue");
-      const customers = sum(records, "customers");
-      const grossProfit = sum(records, "grossProfit");
+function buildRegionalSummary(records) {
+  const regionNames = [...new Set(records.map((record) => record.region))];
+
+  return regionNames
+    .map((regionName) => {
+      const recordsForRegion = records.filter((record) => record.region === regionName);
+      const monthlySummary = summarizeBy(
+        recordsForRegion,
+        "monthLabel",
+        monthDefinitions.map((month) => month.label)
+      );
+      const revenue = sum(recordsForRegion, "revenue");
+      const customers = sum(recordsForRegion, "customers");
+      const grossProfit = sum(recordsForRegion, "grossProfit");
       const growth =
         monthlySummary[0].revenue === 0
           ? 0
@@ -314,7 +335,7 @@ function buildRegionalSummary() {
             monthlySummary[0].revenue;
 
       return {
-        region: region.name,
+        region: regionName,
         revenue,
         customers,
         growth,
@@ -368,10 +389,10 @@ function buildHeroHighlights(overallSummary, channelSummary, categorySummary) {
   ]
     .map(
       (item) => `
-        <div class="highlight-chip">
+        <article class="highlight-chip" role="listitem" aria-label="${item.detail}">
           <strong>${item.metric}</strong>
           <span>${item.detail}</span>
-        </div>
+        </article>
       `
     )
     .join("");
@@ -408,7 +429,7 @@ function buildKpiCards(overallSummary) {
   return cards
     .map(
       (card) => `
-        <article class="kpi-card" data-tone="${card.tone}">
+        <article class="kpi-card" data-tone="${card.tone}" role="listitem" aria-label="${card.title}: ${card.value}. ${card.subtitle}">
           <p class="kpi-title">${card.title}</p>
           <strong class="kpi-value">${card.value}</strong>
           <p class="kpi-subtitle">${card.subtitle}</p>
@@ -438,6 +459,9 @@ function buildRevenueChart(monthlySummary) {
 
   const linePath = points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
   const areaPath = `${linePath} L ${points[points.length - 1].x} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
+  const firstMonth = monthlySummary[0];
+  const lastMonth = monthlySummary[monthlySummary.length - 1];
+  const peakMonth = monthlySummary.reduce((best, month) => (month.revenue > best.revenue ? month : best), monthlySummary[0]);
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
     const y = padding.top + ratio * chartHeight;
     const value = maxValue - ratio * (maxValue - minValue);
@@ -462,16 +486,18 @@ function buildRevenueChart(monthlySummary) {
     .join("");
 
   return `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Monthly revenue line chart">
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="revenue-chart-title revenue-chart-desc">
+      <title id="revenue-chart-title">Monthly revenue line chart</title>
+      <desc id="revenue-chart-desc">Revenue rises from ${formatCurrency(firstMonth.revenue)} in ${firstMonth.key} to ${formatCurrency(lastMonth.revenue)} in ${lastMonth.key}. The highest month is ${peakMonth.key} at ${formatCurrency(peakMonth.revenue)}.</desc>
       <defs>
         <linearGradient id="revenueFill" x1="0%" x2="0%" y1="0%" y2="100%">
-          <stop offset="0%" stop-color="rgba(216,93,65,0.34)" />
-          <stop offset="100%" stop-color="rgba(216,93,65,0.03)" />
+          <stop offset="0%" stop-color="rgba(180,71,45,0.34)" />
+          <stop offset="100%" stop-color="rgba(180,71,45,0.04)" />
         </linearGradient>
       </defs>
       ${gridLines.join("")}
       <path d="${areaPath}" fill="url(#revenueFill)"></path>
-      <path d="${linePath}" fill="none" stroke="#d85d41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="${linePath}" fill="none" stroke="#b4472d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
       ${labels}
     </svg>
   `;
@@ -489,7 +515,6 @@ function buildCustomerChart(monthlySummary) {
   const bars = monthlySummary
     .map((month, index) => {
       const x = padding.left + (chartWidth / monthlySummary.length) * index + 16;
-      const totalHeight = (month.customers / maxTotal) * chartHeight;
       const newHeight = (month.newCustomers / maxTotal) * chartHeight;
       const returningHeight = (month.returningCustomers / maxTotal) * chartHeight;
       const baseY = height - padding.bottom;
@@ -498,8 +523,8 @@ function buildCustomerChart(monthlySummary) {
 
       return `
         <g>
-          <rect x="${x}" y="${returningY}" width="${barWidth}" height="${returningHeight}" rx="12" fill="#1f8073" opacity="0.9"></rect>
-          <rect x="${x}" y="${newY}" width="${barWidth}" height="${newHeight}" rx="12" fill="#d85d41"></rect>
+          <rect x="${x}" y="${returningY}" width="${barWidth}" height="${returningHeight}" rx="12" fill="url(#returningPattern)" stroke="#0f665d" stroke-width="1.5"></rect>
+          <rect x="${x}" y="${newY}" width="${barWidth}" height="${newHeight}" rx="12" fill="url(#newPattern)" stroke="#b4472d" stroke-width="1.5"></rect>
           <text x="${x + barWidth / 2}" y="${height - 14}" text-anchor="middle" fill="#5f6f7c" font-size="12">${month.key.replace(" 20", " '")}</text>
         </g>
       `;
@@ -519,7 +544,20 @@ function buildCustomerChart(monthlySummary) {
   });
 
   return `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="New and returning customer stacked bars">
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="customer-chart-title customer-chart-desc">
+      <title id="customer-chart-title">New and returning customer stacked bar chart</title>
+      <desc id="customer-chart-desc">Each month shows total customers split into new and returning segments. Returning customers make up the larger share throughout the period.</desc>
+      <defs>
+        <pattern id="newPattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#f6d1c8"></rect>
+          <rect width="3" height="8" fill="#b4472d"></rect>
+        </pattern>
+        <pattern id="returningPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="8" fill="#d3ece8"></rect>
+          <circle cx="2" cy="2" r="1.4" fill="#0f665d"></circle>
+          <circle cx="6" cy="6" r="1.4" fill="#0f665d"></circle>
+        </pattern>
+      </defs>
       ${gridLines.join("")}
       ${bars}
     </svg>
@@ -531,7 +569,7 @@ function buildRegionRows(regionalSummary) {
     .map(
       (item) => `
         <tr>
-          <td>${item.region}</td>
+          <th scope="row">${item.region}</th>
           <td>${formatCurrencyCompact(item.revenue)}</td>
           <td><span class="growth-pill">${formatPercent(item.growth)}</span></td>
           <td>${formatNumberCompact(item.customers)}</td>
@@ -547,7 +585,7 @@ function buildDriverCards(summary, tone) {
   return summary
     .map(
       (item) => `
-        <article class="driver-item" data-tone="${tone}">
+        <article class="driver-item" data-tone="${tone}" role="listitem" aria-label="${item.name}: ${formatPercent(item.share)} share, ${formatCurrencyCompact(item.revenue)} revenue, ${formatCurrencyCompact(item.grossProfit)} gross profit.">
           <header>
             <strong>${item.name}</strong>
             <span>${formatPercent(item.share)}</span>
@@ -614,7 +652,7 @@ function buildInsights(overallSummary, regionalSummary, channelSummary, category
   return insights
     .map(
       (insight) => `
-        <article class="insight-card" data-tone="${insight.tone}">
+        <article class="insight-card" data-tone="${insight.tone}" role="listitem">
           <p class="section-label">${insight.title}</p>
           <strong class="insight-metric">${insight.metric}</strong>
           <p class="insight-body">${insight.body}</p>
@@ -622,6 +660,108 @@ function buildInsights(overallSummary, regionalSummary, channelSummary, category
       `
     )
     .join("");
+}
+
+function buildViewStatus(overallSummary, regionalSummary) {
+  const regionCount = regionalSummary.length;
+  const regionLabel = regionCount === 1 ? "1 region" : `${regionCount} regions`;
+  const scopeLabel = state.region === "All Regions" ? "all regions" : state.region;
+
+  return `Dashboard updated for ${scopeLabel}. The current view covers ${regionLabel}, ${formatCurrencyCompact(
+    overallSummary.totalRevenue
+  )} in revenue, and ${formatNumberCompact(overallSummary.totalCustomers)} customers.`;
+}
+
+function buildRevenueSummary(monthlySummary) {
+  const firstMonth = monthlySummary[0];
+  const lastMonth = monthlySummary[monthlySummary.length - 1];
+  const peakMonth = monthlySummary.reduce((best, month) => (month.revenue > best.revenue ? month : best), monthlySummary[0]);
+  const lowMonth = monthlySummary.reduce((best, month) => (month.revenue < best.revenue ? month : best), monthlySummary[0]);
+  const growth = firstMonth.revenue === 0 ? 0 : (lastMonth.revenue - firstMonth.revenue) / firstMonth.revenue;
+
+  return `${peakMonth.key} records the highest revenue at ${formatCurrency(
+    peakMonth.revenue
+  )}, while ${lowMonth.key} is the lowest at ${formatCurrency(
+    lowMonth.revenue
+  )}. The period ends ${formatPercent(growth)} above the opening month.`;
+}
+
+function buildCustomerSummary(monthlySummary) {
+  const latestMonth = monthlySummary[monthlySummary.length - 1];
+  const peakNewMonth = monthlySummary.reduce(
+    (best, month) => (month.newCustomers > best.newCustomers ? month : best),
+    monthlySummary[0]
+  );
+  const returningShare =
+    latestMonth.customers === 0 ? 0 : latestMonth.returningCustomers / latestMonth.customers;
+
+  return `${peakNewMonth.key} has the strongest new-customer month at ${formatNumber(
+    peakNewMonth.newCustomers
+  )}. In ${latestMonth.key}, total customers reach ${formatNumber(
+    latestMonth.customers
+  )}, with ${formatPercent(returningShare)} returning customers.`;
+}
+
+function buildRevenueDataTable(monthlySummary) {
+  const rows = monthlySummary
+    .map((month, index) => {
+      const previousRevenue = index === 0 ? null : monthlySummary[index - 1].revenue;
+      const monthOverMonth =
+        previousRevenue === null || previousRevenue === 0
+          ? "Baseline"
+          : formatPercent((month.revenue - previousRevenue) / previousRevenue);
+
+      return `
+        <tr>
+          <th scope="row">${month.key}</th>
+          <td>${formatCurrency(month.revenue)}</td>
+          <td>${monthOverMonth}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  return `
+    <table class="mini-table">
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col">Revenue</th>
+          <th scope="col">MoM change</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function buildCustomerDataTable(monthlySummary) {
+  const rows = monthlySummary
+    .map(
+      (month) => `
+        <tr>
+          <th scope="row">${month.key}</th>
+          <td>${formatNumber(month.newCustomers)}</td>
+          <td>${formatNumber(month.returningCustomers)}</td>
+          <td>${formatNumber(month.customers)}</td>
+        </tr>
+      `
+    )
+    .join("");
+
+  return `
+    <table class="mini-table">
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col">New</th>
+          <th scope="col">Returning</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
 }
 
 function sum(records, key) {
@@ -669,5 +809,11 @@ function formatNumberCompact(value) {
   return new Intl.NumberFormat("en-US", {
     notation: "compact",
     maximumFractionDigits: 1
+  }).format(value);
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 0
   }).format(value);
 }

@@ -7,123 +7,143 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to dashboard content</a>
     <div class="page-shell">
-      <header class="panel hero">
+      <header class="panel hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">Sales Performance Analytics Dashboard</p>
-          <h1>Track revenue, decode growth, and turn customer signals into strategy.</h1>
+          <h1 id="page-title">Track revenue, decode growth, and turn customer signals into strategy.</h1>
           <p class="lede">
             This dashboard combines executive KPIs, regional performance analysis, and
             revenue-driver insights across a sample sales portfolio from July 2025 through
             February 2026.
           </p>
-          <div id="hero-highlights" class="highlight-row"></div>
+          <div id="hero-highlights" class="highlight-row" role="list" aria-label="Portfolio highlights"></div>
         </div>
 
-        <aside class="control-card">
-          <p class="control-label">Focus view</p>
-          <label class="visually-hidden" for="region-filter">Filter dashboard by region</label>
-          <select id="region-filter"></select>
+        <aside class="control-card" aria-labelledby="filter-card-title">
+          <p id="filter-card-title" class="control-label">Focus view</p>
+          <p id="filter-help" class="control-help">
+            Choose a region to update the KPIs, charts, and recommendations.
+          </p>
+          <label class="control-field-label" for="region-filter">Region filter</label>
+          <select id="region-filter" aria-describedby="filter-help control-caption"></select>
           <p id="control-caption" class="control-caption"></p>
+          <p id="view-status" class="visually-hidden" role="status" aria-live="polite"></p>
         </aside>
       </header>
 
-      <section class="section-block">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">KPI Dashboard</p>
-            <h2>Revenue, growth, and customer trends at a glance</h2>
-          </div>
-        </div>
-        <div id="kpi-grid" class="kpi-grid"></div>
-      </section>
-
-      <section class="visual-grid">
-        <article class="panel chart-panel">
-          <div class="panel-head">
+      <main id="main-content">
+        <section class="section-block" aria-labelledby="kpi-heading">
+          <div class="section-heading">
             <div>
-              <p class="section-label">Revenue Trend</p>
-              <h3>Monthly revenue momentum</h3>
+              <p class="section-label">KPI Dashboard</p>
+              <h2 id="kpi-heading">Revenue, growth, and customer trends at a glance</h2>
             </div>
-            <p id="revenue-caption" class="panel-caption"></p>
           </div>
-          <div id="revenue-chart" class="chart"></div>
-        </article>
+          <div id="kpi-grid" class="kpi-grid" role="list"></div>
+        </section>
 
-        <article class="panel chart-panel">
-          <div class="panel-head">
-            <div>
-              <p class="section-label">Customer Trend</p>
-              <h3>New vs. returning customers</h3>
+        <section class="visual-grid" aria-label="Sales charts">
+          <article class="panel chart-panel" aria-labelledby="revenue-heading">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Revenue Trend</p>
+                <h3 id="revenue-heading">Monthly revenue momentum</h3>
+              </div>
+              <p id="revenue-caption" class="panel-caption"></p>
             </div>
-            <div class="legend">
-              <span><i class="legend-swatch new"></i>New</span>
-              <span><i class="legend-swatch returning"></i>Returning</span>
-            </div>
-          </div>
-          <div id="customer-chart" class="chart"></div>
-        </article>
-      </section>
+            <div id="revenue-chart" class="chart"></div>
+            <p id="revenue-summary" class="chart-summary"></p>
+            <details class="data-details">
+              <summary>View monthly revenue table</summary>
+              <div id="revenue-data" class="data-details-content"></div>
+            </details>
+          </article>
 
-      <section class="analysis-grid">
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <p class="section-label">Regional Analysis</p>
-              <h3>High-performing regions and growth pockets</h3>
+          <article class="panel chart-panel" aria-labelledby="customer-heading">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Customer Trend</p>
+                <h3 id="customer-heading">New vs. returning customers</h3>
+              </div>
+              <div class="legend" aria-label="Customer chart legend">
+                <span><i class="legend-swatch new" aria-hidden="true"></i>New</span>
+                <span><i class="legend-swatch returning" aria-hidden="true"></i>Returning</span>
+              </div>
             </div>
-          </div>
-          <div class="table-shell">
-            <table>
-              <thead>
-                <tr>
-                  <th>Region</th>
-                  <th>Revenue</th>
-                  <th>Growth</th>
-                  <th>Customers</th>
-                  <th>Avg. Deal</th>
-                  <th>Gross Profit</th>
-                </tr>
-              </thead>
-              <tbody id="region-table"></tbody>
-            </table>
-          </div>
-        </article>
+            <div id="customer-chart" class="chart"></div>
+            <p id="customer-summary" class="chart-summary"></p>
+            <details class="data-details">
+              <summary>View monthly customer table</summary>
+              <div id="customer-data" class="data-details-content"></div>
+            </details>
+          </article>
+        </section>
 
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <p class="section-label">Revenue Drivers</p>
-              <h3>Channel and category mix</h3>
+        <section class="analysis-grid">
+          <article class="panel" aria-labelledby="region-analysis-heading">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Regional Analysis</p>
+                <h3 id="region-analysis-heading">High-performing regions and growth pockets</h3>
+              </div>
             </div>
-          </div>
+            <div class="table-shell">
+              <table>
+                <caption id="region-table-caption" class="table-caption">
+                  Revenue, growth, and gross profit by region across the current dashboard view.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Region</th>
+                    <th scope="col">Revenue</th>
+                    <th scope="col">Growth</th>
+                    <th scope="col">Customers</th>
+                    <th scope="col">Avg. Deal</th>
+                    <th scope="col">Gross Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="region-table"></tbody>
+              </table>
+            </div>
+          </article>
 
-          <div class="driver-grid">
-            <div>
-              <p class="driver-label">Channel contribution</p>
-              <div id="channel-drivers" class="driver-list"></div>
+          <article class="panel" aria-labelledby="driver-heading">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Revenue Drivers</p>
+                <h3 id="driver-heading">Channel and category mix</h3>
+              </div>
             </div>
-            <div>
-              <p class="driver-label">Category contribution</p>
-              <div id="category-drivers" class="driver-list"></div>
-            </div>
-          </div>
-        </article>
-      </section>
 
-      <section class="section-block">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Strategic Decisions</p>
-            <h2>Insights to guide the next move</h2>
+            <div class="driver-grid">
+              <div>
+                <p class="driver-label">Channel contribution</p>
+                <div id="channel-drivers" class="driver-list" role="list"></div>
+              </div>
+              <div>
+                <p class="driver-label">Category contribution</p>
+                <div id="category-drivers" class="driver-list" role="list"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-block" aria-labelledby="insight-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Strategic Decisions</p>
+              <h2 id="insight-heading">Insights to guide the next move</h2>
+            </div>
+            <p class="section-note">
+              These insights are generated directly from the dashboard metrics to support
+              prioritization, investment, and go-to-market decisions.
+            </p>
           </div>
-          <p class="section-note">
-            These insights are generated directly from the dashboard metrics to support
-            prioritization, investment, and go-to-market decisions.
-          </p>
-        </div>
-        <div id="insight-grid" class="insight-grid"></div>
-      </section>
+          <div id="insight-grid" class="insight-grid" role="list"></div>
+        </section>
+      </main>
     </div>
 
     <script src="app.js"></script>
