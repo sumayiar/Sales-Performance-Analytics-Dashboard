@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sales Performance Analytics Dashboard</title>
+    <title>NYC Cafe Sales Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -11,23 +11,31 @@
     <div class="page-shell">
       <header class="panel hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">Sales Performance Analytics Dashboard</p>
-          <h1 id="page-title">Track revenue, decode growth, and turn customer signals into strategy.</h1>
+          <p class="eyebrow">NYC Cafe Sales Story</p>
+          <h1 id="page-title">
+            From Penn Station coffee runs to banana-pudding pickups, this dashboard reads
+            like a New York day.
+          </h1>
           <p class="lede">
-            This dashboard combines executive KPIs, regional performance analysis, and
-            revenue-driver insights across a sample sales portfolio from July 2025 through
-            February 2026.
+            Explore illustrative sales data for New York coffee and bakery counters, with a
+            featured comparison between the Starbucks and Magnolia Bakery storefronts at
+            Moynihan Train Hall.
           </p>
-          <div id="hero-highlights" class="highlight-row" role="list" aria-label="Portfolio highlights"></div>
+          <p class="source-note">
+            Storefront names reference real NYC locations. All revenue, traffic, and margin
+            figures in this dashboard are modeled sample data for portfolio storytelling.
+          </p>
+          <div id="hero-highlights" class="highlight-row" role="list" aria-label="Cafe highlights"></div>
         </div>
 
         <aside class="control-card" aria-labelledby="filter-card-title">
-          <p id="filter-card-title" class="control-label">Focus view</p>
+          <p id="filter-card-title" class="control-label">Borough view</p>
           <p id="filter-help" class="control-help">
-            Choose a region to update the KPIs, charts, and recommendations.
+            Switch between all NYC shops, Manhattan counters, Brooklyn traffic, and Queens
+            regulars.
           </p>
-          <label class="control-field-label" for="region-filter">Region filter</label>
-          <select id="region-filter" aria-describedby="filter-help control-caption"></select>
+          <label class="control-field-label" for="borough-filter">Borough filter</label>
+          <select id="borough-filter" aria-describedby="filter-help control-caption"></select>
           <p id="control-caption" class="control-caption"></p>
           <p id="view-status" class="visually-hidden" role="status" aria-live="polite"></p>
         </aside>
@@ -37,74 +45,75 @@
         <section class="section-block" aria-labelledby="kpi-heading">
           <div class="section-heading">
             <div>
-              <p class="section-label">KPI Dashboard</p>
-              <h2 id="kpi-heading">Revenue, growth, and customer trends at a glance</h2>
+              <p class="section-label">Cafe KPIs</p>
+              <h2 id="kpi-heading">Sales, growth, guest visits, and ticket size in one glance</h2>
             </div>
           </div>
           <div id="kpi-grid" class="kpi-grid" role="list"></div>
         </section>
 
-        <section class="visual-grid" aria-label="Sales charts">
+        <section class="visual-grid" aria-label="Cafe sales charts">
           <article class="panel chart-panel" aria-labelledby="revenue-heading">
             <div class="panel-head">
               <div>
-                <p class="section-label">Revenue Trend</p>
-                <h3 id="revenue-heading">Monthly revenue momentum</h3>
+                <p class="section-label">Sales Momentum</p>
+                <h3 id="revenue-heading">Monthly cafe revenue across the city</h3>
               </div>
               <p id="revenue-caption" class="panel-caption"></p>
             </div>
             <div id="revenue-chart" class="chart"></div>
             <p id="revenue-summary" class="chart-summary"></p>
             <details class="data-details">
-              <summary>View monthly revenue table</summary>
+              <summary>View monthly sales table</summary>
               <div id="revenue-data" class="data-details-content"></div>
             </details>
           </article>
 
-          <article class="panel chart-panel" aria-labelledby="customer-heading">
+          <article class="panel chart-panel" aria-labelledby="traffic-heading">
             <div class="panel-head">
               <div>
-                <p class="section-label">Customer Trend</p>
-                <h3 id="customer-heading">New vs. returning customers</h3>
+                <p class="section-label">Traffic Pattern</p>
+                <h3 id="traffic-heading">Morning rush vs. after-work sweet-tooth visits</h3>
               </div>
-              <div class="legend" aria-label="Customer chart legend">
-                <span><i class="legend-swatch new" aria-hidden="true"></i>New</span>
-                <span><i class="legend-swatch returning" aria-hidden="true"></i>Returning</span>
+              <div class="legend" aria-label="Traffic chart legend">
+                <span><i class="legend-swatch morning" aria-hidden="true"></i>Morning rush</span>
+                <span><i class="legend-swatch afternoon" aria-hidden="true"></i>After-work visits</span>
               </div>
             </div>
-            <div id="customer-chart" class="chart"></div>
-            <p id="customer-summary" class="chart-summary"></p>
+            <div id="traffic-chart" class="chart"></div>
+            <p id="traffic-summary" class="chart-summary"></p>
             <details class="data-details">
-              <summary>View monthly customer table</summary>
-              <div id="customer-data" class="data-details-content"></div>
+              <summary>View monthly traffic table</summary>
+              <div id="traffic-data" class="data-details-content"></div>
             </details>
           </article>
         </section>
 
         <section class="analysis-grid">
-          <article class="panel" aria-labelledby="region-analysis-heading">
+          <article class="panel" aria-labelledby="store-analysis-heading">
             <div class="panel-head">
               <div>
-                <p class="section-label">Regional Analysis</p>
-                <h3 id="region-analysis-heading">High-performing regions and growth pockets</h3>
+                <p class="section-label">Store Scorecard</p>
+                <h3 id="store-analysis-heading">How each NYC shop is performing</h3>
               </div>
             </div>
             <div class="table-shell">
               <table>
-                <caption id="region-table-caption" class="table-caption">
-                  Revenue, growth, and gross profit by region across the current dashboard view.
+                <caption id="store-table-caption" class="table-caption">
+                  Six-month modeled revenue and guest quality metrics by storefront.
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col">Region</th>
-                    <th scope="col">Revenue</th>
+                    <th scope="col">Store</th>
+                    <th scope="col">Neighborhood</th>
+                    <th scope="col">Format</th>
+                    <th scope="col">Sales</th>
                     <th scope="col">Growth</th>
-                    <th scope="col">Customers</th>
-                    <th scope="col">Avg. Deal</th>
-                    <th scope="col">Gross Profit</th>
+                    <th scope="col">Avg Ticket</th>
+                    <th scope="col">Repeat Share</th>
                   </tr>
                 </thead>
-                <tbody id="region-table"></tbody>
+                <tbody id="store-table"></tbody>
               </table>
             </div>
           </article>
@@ -112,37 +121,62 @@
           <article class="panel" aria-labelledby="driver-heading">
             <div class="panel-head">
               <div>
-                <p class="section-label">Revenue Drivers</p>
-                <h3 id="driver-heading">Channel and category mix</h3>
+                <p class="section-label">Cafe Drivers</p>
+                <h3 id="driver-heading">What sells best and where demand concentrates</h3>
               </div>
             </div>
 
             <div class="driver-grid">
               <div>
-                <p class="driver-label">Channel contribution</p>
-                <div id="channel-drivers" class="driver-list" role="list"></div>
+                <p id="menu-driver-label" class="driver-label">Best-selling menu categories</p>
+                <div id="menu-drivers" class="driver-list" role="list"></div>
               </div>
               <div>
-                <p class="driver-label">Category contribution</p>
-                <div id="category-drivers" class="driver-list" role="list"></div>
+                <p id="location-driver-label" class="driver-label">Borough contribution</p>
+                <div id="location-drivers" class="driver-list" role="list"></div>
               </div>
             </div>
           </article>
         </section>
 
+        <section class="section-block comparison-block" aria-labelledby="comparison-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Moynihan Matchup</p>
+              <h2 id="comparison-heading">Starbucks vs. Magnolia Bakery at the station</h2>
+            </div>
+            <p class="section-note">
+              Both storefront names correspond to official Moynihan Train Hall listings. The
+              figures below are illustrative sample sales and traffic metrics.
+            </p>
+          </div>
+          <div id="comparison-grid" class="comparison-grid" role="list"></div>
+          <p id="comparison-takeaway" class="comparison-takeaway"></p>
+        </section>
+
         <section class="section-block" aria-labelledby="insight-heading">
           <div class="section-heading">
             <div>
-              <p class="section-label">Strategic Decisions</p>
-              <h2 id="insight-heading">Insights to guide the next move</h2>
+              <p class="section-label">Conclusions</p>
+              <h2 id="insight-heading">What the cafe data suggests we should do next</h2>
             </div>
             <p class="section-note">
-              These insights are generated directly from the dashboard metrics to support
-              prioritization, investment, and go-to-market decisions.
+              These conclusions are generated directly from the modeled sales mix, ticket
+              behavior, and storefront performance.
             </p>
           </div>
           <div id="insight-grid" class="insight-grid" role="list"></div>
         </section>
+
+        <footer class="source-footnote">
+          <p>
+            Location references:
+            <a href="https://moynihantrainhall.nyc/directory/starbucks/" target="_blank" rel="noreferrer">Starbucks at Moynihan Train Hall</a>
+            and
+            <a href="https://www.magnoliabakery.com/blogs/stores/moynihan-train-hall" target="_blank" rel="noreferrer">Magnolia Bakery at Moynihan Train Hall</a>.
+            All financial and traffic values displayed here are illustrative demo data.
+          </p>
+        </footer>
       </main>
     </div>
 

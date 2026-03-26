@@ -1,132 +1,189 @@
 const monthDefinitions = [
-  { id: "2025-07", label: "Jul 2025", revenue: 820000, customers: 1650, newMix: 0.39 },
-  { id: "2025-08", label: "Aug 2025", revenue: 860000, customers: 1710, newMix: 0.38 },
-  { id: "2025-09", label: "Sep 2025", revenue: 895000, customers: 1755, newMix: 0.37 },
-  { id: "2025-10", label: "Oct 2025", revenue: 940000, customers: 1830, newMix: 0.36 },
-  { id: "2025-11", label: "Nov 2025", revenue: 1020000, customers: 1940, newMix: 0.35 },
-  { id: "2025-12", label: "Dec 2025", revenue: 1080000, customers: 2025, newMix: 0.34 },
-  { id: "2026-01", label: "Jan 2026", revenue: 1120000, customers: 2090, newMix: 0.33 },
-  { id: "2026-02", label: "Feb 2026", revenue: 1190000, customers: 2210, newMix: 0.32 }
+  { id: "2025-10", label: "Oct 2025", shortLabel: "Oct '25", revenueFactor: 0.97, trafficFactor: 0.98 },
+  { id: "2025-11", label: "Nov 2025", shortLabel: "Nov '25", revenueFactor: 1.02, trafficFactor: 1.01 },
+  { id: "2025-12", label: "Dec 2025", shortLabel: "Dec '25", revenueFactor: 1.16, trafficFactor: 1.08 },
+  { id: "2026-01", label: "Jan 2026", shortLabel: "Jan '26", revenueFactor: 0.9, trafficFactor: 0.94 },
+  { id: "2026-02", label: "Feb 2026", shortLabel: "Feb '26", revenueFactor: 0.95, trafficFactor: 0.97 },
+  { id: "2026-03", label: "Mar 2026", shortLabel: "Mar '26", revenueFactor: 1.08, trafficFactor: 1.05 }
 ];
 
-const regionDefinitions = [
+const storeDefinitions = [
   {
-    name: "North America",
-    revenueBase: 0.37,
-    revenueSlope: -0.003,
-    customerBase: 0.31,
-    customerSlope: -0.002,
-    newMixShift: -0.03
+    name: "Starbucks at Moynihan Train Hall",
+    borough: "Manhattan",
+    neighborhood: "Penn District",
+    format: "Commuter coffeehouse",
+    story: "Captures Amtrak, NJ Transit, and LIRR spillover from early-morning commuter traffic.",
+    revenueBase: 178000,
+    growthSlope: 0.016,
+    revenuePattern: [0.99, 1.02, 1.1, 0.92, 0.96, 1.05],
+    trafficBase: 22800,
+    trafficSlope: 0.01,
+    trafficPattern: [1, 1.01, 1.08, 0.93, 0.97, 1.04],
+    repeatBase: 0.66,
+    repeatSlope: 0.003,
+    morningShare: 0.64,
+    afternoonShare: 0.24,
+    weekendShare: 0.22,
+    margin: 0.26,
+    menuMix: {
+      "Espresso drinks": 0.37,
+      "Cold coffee": 0.24,
+      "Breakfast & sandwiches": 0.21,
+      Pastries: 0.08,
+      "Signature desserts": 0.04,
+      "Retail & bottled": 0.06
+    }
   },
   {
-    name: "EMEA",
-    revenueBase: 0.28,
-    revenueSlope: 0,
-    customerBase: 0.29,
-    customerSlope: 0,
-    newMixShift: -0.01
+    name: "Magnolia Bakery at Moynihan Train Hall",
+    borough: "Manhattan",
+    neighborhood: "Penn District",
+    format: "Dessert bakery",
+    story: "Turns station foot traffic into higher-ticket bakery purchases led by banana pudding and treat gifting.",
+    revenueBase: 148000,
+    growthSlope: 0.03,
+    revenuePattern: [1.02, 1.08, 1.23, 0.88, 0.92, 1.14],
+    trafficBase: 11200,
+    trafficSlope: 0.018,
+    trafficPattern: [1, 1.03, 1.16, 0.89, 0.93, 1.12],
+    repeatBase: 0.43,
+    repeatSlope: 0.005,
+    morningShare: 0.19,
+    afternoonShare: 0.56,
+    weekendShare: 0.39,
+    margin: 0.38,
+    menuMix: {
+      "Espresso drinks": 0.08,
+      "Cold coffee": 0.06,
+      "Breakfast & sandwiches": 0.05,
+      Pastries: 0.21,
+      "Signature desserts": 0.52,
+      "Retail & bottled": 0.08
+    }
   },
   {
-    name: "APAC",
-    revenueBase: 0.21,
-    revenueSlope: 0.004,
-    customerBase: 0.25,
-    customerSlope: 0.003,
-    newMixShift: 0.05
+    name: "Daily Provisions Union Square",
+    borough: "Manhattan",
+    neighborhood: "Union Square",
+    format: "Bakery cafe",
+    story: "Balances breakfast lines with lunch and pastry repeat visits from students, shoppers, and office workers.",
+    revenueBase: 132000,
+    growthSlope: 0.022,
+    revenuePattern: [0.98, 1.03, 1.16, 0.91, 0.95, 1.06],
+    trafficBase: 13200,
+    trafficSlope: 0.012,
+    trafficPattern: [0.99, 1.01, 1.08, 0.93, 0.97, 1.04],
+    repeatBase: 0.57,
+    repeatSlope: 0.003,
+    morningShare: 0.49,
+    afternoonShare: 0.31,
+    weekendShare: 0.31,
+    margin: 0.31,
+    menuMix: {
+      "Espresso drinks": 0.18,
+      "Cold coffee": 0.09,
+      "Breakfast & sandwiches": 0.36,
+      Pastries: 0.23,
+      "Signature desserts": 0.08,
+      "Retail & bottled": 0.06
+    }
   },
   {
-    name: "Latin America",
-    revenueBase: 0.14,
-    revenueSlope: -0.001,
-    customerBase: 0.15,
-    customerSlope: -0.001,
-    newMixShift: 0.08
-  }
-];
-
-const channelDefinitions = [
-  {
-    name: "Direct",
-    revenueBase: 0.45,
-    revenueSlope: 0.01,
-    customerBase: 0.37,
-    customerSlope: 0.006,
-    newMixShift: -0.02,
-    marginBias: 0.03,
-    orderFactor: 1.18
+    name: "Birch Coffee Flatiron",
+    borough: "Manhattan",
+    neighborhood: "Flatiron",
+    format: "Neighborhood cafe",
+    story: "Office-heavy weekday business with a strong regular base and modest weekend softness.",
+    revenueBase: 114000,
+    growthSlope: 0.014,
+    revenuePattern: [0.98, 1.01, 1.09, 0.9, 0.95, 1.03],
+    trafficBase: 14600,
+    trafficSlope: 0.007,
+    trafficPattern: [0.99, 1, 1.05, 0.92, 0.96, 1.02],
+    repeatBase: 0.61,
+    repeatSlope: 0.002,
+    morningShare: 0.55,
+    afternoonShare: 0.22,
+    weekendShare: 0.24,
+    margin: 0.29,
+    menuMix: {
+      "Espresso drinks": 0.34,
+      "Cold coffee": 0.22,
+      "Breakfast & sandwiches": 0.18,
+      Pastries: 0.15,
+      "Signature desserts": 0.04,
+      "Retail & bottled": 0.07
+    }
   },
   {
-    name: "Partner",
-    revenueBase: 0.33,
-    revenueSlope: -0.006,
-    customerBase: 0.3,
-    customerSlope: -0.002,
-    newMixShift: 0.01,
-    marginBias: -0.05,
-    orderFactor: 1.08
+    name: "Devocion Williamsburg",
+    borough: "Brooklyn",
+    neighborhood: "Williamsburg",
+    format: "Destination cafe",
+    story: "Weekend and social traffic lift premium drink sales, especially when neighborhood footfall picks up.",
+    revenueBase: 125000,
+    growthSlope: 0.026,
+    revenuePattern: [1.01, 1.03, 1.12, 0.95, 0.99, 1.09],
+    trafficBase: 11800,
+    trafficSlope: 0.016,
+    trafficPattern: [1, 1.02, 1.09, 0.95, 0.98, 1.08],
+    repeatBase: 0.48,
+    repeatSlope: 0.004,
+    morningShare: 0.38,
+    afternoonShare: 0.36,
+    weekendShare: 0.46,
+    margin: 0.33,
+    menuMix: {
+      "Espresso drinks": 0.28,
+      "Cold coffee": 0.25,
+      "Breakfast & sandwiches": 0.12,
+      Pastries: 0.18,
+      "Signature desserts": 0.06,
+      "Retail & bottled": 0.11
+    }
   },
   {
-    name: "Online",
-    revenueBase: 0.22,
-    revenueSlope: -0.004,
-    customerBase: 0.33,
-    customerSlope: -0.004,
-    newMixShift: 0.05,
-    marginBias: 0.01,
-    orderFactor: 1.26
-  }
-];
-
-const categoryDefinitions = [
-  {
-    name: "Enterprise Suite",
-    revenueBase: 0.39,
-    revenueSlope: -0.004,
-    customerBase: 0.28,
-    customerSlope: -0.002,
-    newMixShift: -0.02,
-    margin: 0.41,
-    orderFactor: 1.05
-  },
-  {
-    name: "Growth Cloud",
-    revenueBase: 0.31,
-    revenueSlope: 0.008,
-    customerBase: 0.35,
-    customerSlope: 0.006,
-    newMixShift: 0.04,
-    margin: 0.48,
-    orderFactor: 1.22
-  },
-  {
-    name: "Services",
-    revenueBase: 0.18,
-    revenueSlope: -0.002,
-    customerBase: 0.22,
-    customerSlope: -0.002,
-    newMixShift: -0.03,
+    name: "Partners Coffee Long Island City",
+    borough: "Queens",
+    neighborhood: "Long Island City",
+    format: "Roastery cafe",
+    story: "A steadier all-day mix supported by remote-work customers and neighborhood regulars.",
+    revenueBase: 108000,
+    growthSlope: 0.021,
+    revenuePattern: [0.99, 1.02, 1.11, 0.93, 0.96, 1.07],
+    trafficBase: 12100,
+    trafficSlope: 0.011,
+    trafficPattern: [0.99, 1.01, 1.06, 0.94, 0.97, 1.05],
+    repeatBase: 0.54,
+    repeatSlope: 0.003,
+    morningShare: 0.43,
+    afternoonShare: 0.29,
+    weekendShare: 0.34,
     margin: 0.3,
-    orderFactor: 1.1
-  },
-  {
-    name: "Add-ons",
-    revenueBase: 0.12,
-    revenueSlope: -0.002,
-    customerBase: 0.15,
-    customerSlope: -0.002,
-    newMixShift: 0.03,
-    margin: 0.58,
-    orderFactor: 1.36
+    menuMix: {
+      "Espresso drinks": 0.27,
+      "Cold coffee": 0.24,
+      "Breakfast & sandwiches": 0.16,
+      Pastries: 0.14,
+      "Signature desserts": 0.05,
+      "Retail & bottled": 0.14
+    }
   }
+];
+
+const comparisonStoreNames = [
+  "Starbucks at Moynihan Train Hall",
+  "Magnolia Bakery at Moynihan Train Hall"
 ];
 
 const state = {
-  region: "All Regions"
+  borough: "All NYC"
 };
 
-const salesData = buildSalesData();
+const cafeData = buildCafeData();
 
-const regionFilter = document.querySelector("#region-filter");
+const boroughFilter = document.querySelector("#borough-filter");
 const controlCaption = document.querySelector("#control-caption");
 const viewStatus = document.querySelector("#view-status");
 const heroHighlights = document.querySelector("#hero-highlights");
@@ -135,154 +192,156 @@ const revenueCaption = document.querySelector("#revenue-caption");
 const revenueChart = document.querySelector("#revenue-chart");
 const revenueSummary = document.querySelector("#revenue-summary");
 const revenueData = document.querySelector("#revenue-data");
-const customerChart = document.querySelector("#customer-chart");
-const customerSummary = document.querySelector("#customer-summary");
-const customerData = document.querySelector("#customer-data");
-const regionTableCaption = document.querySelector("#region-table-caption");
-const regionTable = document.querySelector("#region-table");
-const channelDrivers = document.querySelector("#channel-drivers");
-const categoryDrivers = document.querySelector("#category-drivers");
+const trafficChart = document.querySelector("#traffic-chart");
+const trafficSummary = document.querySelector("#traffic-summary");
+const trafficData = document.querySelector("#traffic-data");
+const storeTableCaption = document.querySelector("#store-table-caption");
+const storeTable = document.querySelector("#store-table");
+const menuDriverLabel = document.querySelector("#menu-driver-label");
+const locationDriverLabel = document.querySelector("#location-driver-label");
+const menuDrivers = document.querySelector("#menu-drivers");
+const locationDrivers = document.querySelector("#location-drivers");
+const comparisonGrid = document.querySelector("#comparison-grid");
+const comparisonTakeaway = document.querySelector("#comparison-takeaway");
 const insightGrid = document.querySelector("#insight-grid");
 
 initialize();
 
 function initialize() {
-  populateRegionFilter();
-  regionFilter.addEventListener("change", (event) => {
-    state.region = event.target.value;
+  populateBoroughFilter();
+  boroughFilter.addEventListener("change", (event) => {
+    state.borough = event.target.value;
     renderDashboard();
   });
   renderDashboard();
 }
 
-function populateRegionFilter() {
-  const options = ["All Regions", ...regionDefinitions.map((region) => region.name)];
-  regionFilter.innerHTML = options
+function populateBoroughFilter() {
+  const options = ["All NYC", ...new Set(storeDefinitions.map((store) => store.borough))];
+  boroughFilter.innerHTML = options
     .map((option) => `<option value="${option}">${option}</option>`)
     .join("");
 }
 
 function renderDashboard() {
   const filteredRecords =
-    state.region === "All Regions"
-      ? salesData
-      : salesData.filter((record) => record.region === state.region);
+    state.borough === "All NYC"
+      ? cafeData
+      : cafeData.filter((record) => record.borough === state.borough);
 
-  const monthlySummary = summarizeBy(filteredRecords, "monthLabel", monthDefinitions.map((month) => month.label));
+  const monthlySummary = summarizeByMonth(filteredRecords);
   const overallSummary = buildOverallSummary(filteredRecords, monthlySummary);
-  const regionalSummary = buildRegionalSummary(filteredRecords);
-  const channelSummary = buildDimensionSummary(filteredRecords, "channel");
-  const categorySummary = buildDimensionSummary(filteredRecords, "category");
+  const storeSummary = buildStoreSummary(filteredRecords);
+  const menuSummary = buildMenuSummary(filteredRecords);
+  const locationSummary = buildLocationSummary(filteredRecords);
+  const comparisonSummary = buildComparisonSummary();
+  const insights = buildInsights(
+    overallSummary,
+    storeSummary,
+    menuSummary,
+    locationSummary,
+    comparisonSummary
+  );
 
   controlCaption.textContent =
-    state.region === "All Regions"
-      ? "Showing the full portfolio across July 2025 to February 2026."
-      : `Showing the ${state.region} view across July 2025 to February 2026.`;
-  viewStatus.textContent = buildViewStatus(overallSummary, regionalSummary);
-  regionTableCaption.textContent =
-    state.region === "All Regions"
-      ? "Revenue, growth, and gross profit by region across the full portfolio."
-      : `Revenue, growth, and gross profit for ${state.region} from July 2025 through February 2026.`;
+    state.borough === "All NYC"
+      ? "Showing the full NYC cafe portfolio from October 2025 through March 2026."
+      : `Showing ${state.borough} storefronts from October 2025 through March 2026.`;
+  viewStatus.textContent = buildViewStatus(overallSummary, storeSummary);
+  storeTableCaption.textContent =
+    state.borough === "All NYC"
+      ? "Six-month modeled revenue, growth, and ticket metrics across all NYC storefronts."
+      : `Six-month modeled revenue, growth, and ticket metrics for ${state.borough} storefronts.`;
+  menuDriverLabel.textContent = "Best-selling menu categories";
+  locationDriverLabel.textContent =
+    state.borough === "All NYC" ? "Borough contribution" : `${state.borough} neighborhood mix`;
 
-  heroHighlights.innerHTML = buildHeroHighlights(overallSummary, channelSummary, categorySummary);
+  heroHighlights.innerHTML = buildHeroHighlights(overallSummary, storeSummary, comparisonSummary);
   kpiGrid.innerHTML = buildKpiCards(overallSummary);
-  revenueCaption.textContent = `Revenue climbed ${formatPercent(overallSummary.growth)} over the period.`;
+  revenueCaption.textContent = `Sales finish ${formatPercent(overallSummary.growth)} above ${monthDefinitions[0].label}.`;
   revenueChart.innerHTML = buildRevenueChart(monthlySummary);
-  revenueSummary.textContent = buildRevenueSummary(monthlySummary);
+  revenueSummary.textContent = buildRevenueSummary(monthlySummary, storeSummary);
   revenueData.innerHTML = buildRevenueDataTable(monthlySummary);
-  customerChart.innerHTML = buildCustomerChart(monthlySummary);
-  customerSummary.textContent = buildCustomerSummary(monthlySummary);
-  customerData.innerHTML = buildCustomerDataTable(monthlySummary);
-  regionTable.innerHTML = buildRegionRows(regionalSummary);
-  channelDrivers.innerHTML = buildDriverCards(channelSummary, "teal");
-  categoryDrivers.innerHTML = buildDriverCards(categorySummary, "accent");
-  insightGrid.innerHTML = buildInsights(
-    overallSummary,
-    regionalSummary,
-    channelSummary,
-    categorySummary
+  trafficChart.innerHTML = buildTrafficChart(monthlySummary);
+  trafficSummary.textContent = buildTrafficSummary(monthlySummary, comparisonSummary);
+  trafficData.innerHTML = buildTrafficDataTable(monthlySummary);
+  storeTable.innerHTML = buildStoreRows(storeSummary);
+  menuDrivers.innerHTML = buildDriverCards(menuSummary, "accent");
+  locationDrivers.innerHTML = buildDriverCards(locationSummary, "sage");
+  comparisonGrid.innerHTML = buildComparisonCards(comparisonSummary);
+  comparisonTakeaway.textContent = comparisonSummary.takeaway;
+  insightGrid.innerHTML = buildInsightCards(insights);
+}
+
+function buildCafeData() {
+  return monthDefinitions.flatMap((month, index) =>
+    storeDefinitions.map((store) => {
+      const revenue = roundCurrency(
+        store.revenueBase * month.revenueFactor * store.revenuePattern[index] * (1 + store.growthSlope * index)
+      );
+      const tickets = roundCount(
+        store.trafficBase * month.trafficFactor * store.trafficPattern[index] * (1 + store.trafficSlope * index)
+      );
+      const repeatRate = clamp(store.repeatBase + store.repeatSlope * index, 0.34, 0.82);
+      const repeatVisits = roundCount(tickets * repeatRate);
+      const weekendVisits = roundCount(tickets * store.weekendShare);
+      const morningVisits = roundCount(tickets * store.morningShare);
+      const afternoonVisits = roundCount(tickets * store.afternoonShare);
+      const grossProfit = roundCurrency(revenue * store.margin);
+
+      return {
+        month: month.id,
+        monthLabel: month.label,
+        monthShort: month.shortLabel,
+        store: store.name,
+        borough: store.borough,
+        neighborhood: store.neighborhood,
+        format: store.format,
+        story: store.story,
+        revenue,
+        tickets,
+        repeatVisits,
+        weekendVisits,
+        morningVisits,
+        afternoonVisits,
+        grossProfit,
+        margin: store.margin,
+        menuMix: store.menuMix
+      };
+    })
   );
 }
 
-function buildSalesData() {
-  return monthDefinitions.flatMap((month, index) => {
-    const regionRevenueWeights = normalizeWeights(regionDefinitions, "revenueBase", "revenueSlope", index);
-    const regionCustomerWeights = normalizeWeights(regionDefinitions, "customerBase", "customerSlope", index);
-    const channelRevenueWeights = normalizeWeights(channelDefinitions, "revenueBase", "revenueSlope", index);
-    const channelCustomerWeights = normalizeWeights(channelDefinitions, "customerBase", "customerSlope", index);
-    const categoryRevenueWeights = normalizeWeights(categoryDefinitions, "revenueBase", "revenueSlope", index);
-    const categoryCustomerWeights = normalizeWeights(categoryDefinitions, "customerBase", "customerSlope", index);
-
-    return regionDefinitions.flatMap((region) =>
-      channelDefinitions.flatMap((channel) =>
-        categoryDefinitions.map((category) => {
-          const revenue =
-            month.revenue *
-            regionRevenueWeights.get(region.name) *
-            channelRevenueWeights.get(channel.name) *
-            categoryRevenueWeights.get(category.name);
-
-          const customers =
-            month.customers *
-            regionCustomerWeights.get(region.name) *
-            channelCustomerWeights.get(channel.name) *
-            categoryCustomerWeights.get(category.name);
-
-          const newMix = clamp(
-            month.newMix + region.newMixShift + channel.newMixShift + category.newMixShift,
-            0.18,
-            0.62
-          );
-
-          const newCustomers = customers * newMix;
-          const returningCustomers = customers - newCustomers;
-          const orders = customers * channel.orderFactor * category.orderFactor;
-          const grossProfit = revenue * clamp(category.margin + channel.marginBias, 0.18, 0.72);
-
-          return {
-            month: month.id,
-            monthLabel: month.label,
-            region: region.name,
-            channel: channel.name,
-            category: category.name,
-            revenue,
-            customers,
-            newCustomers,
-            returningCustomers,
-            orders,
-            grossProfit
-          };
-        })
-      )
-    );
-  });
-}
-
-function normalizeWeights(items, baseKey, slopeKey, step) {
-  const rawWeights = items.map((item) => Math.max(item[baseKey] + item[slopeKey] * step, 0.01));
-  const total = rawWeights.reduce((sum, value) => sum + value, 0);
-  return new Map(items.map((item, index) => [item.name, rawWeights[index] / total]));
-}
-
-function summarizeBy(records, key, order) {
+function summarizeByMonth(records) {
   const grouped = new Map(
-    order.map((value) => [
-      value,
-      { key: value, revenue: 0, customers: 0, newCustomers: 0, returningCustomers: 0, orders: 0, grossProfit: 0 }
+    monthDefinitions.map((month) => [
+      month.label,
+      {
+        key: month.label,
+        shortLabel: month.shortLabel,
+        revenue: 0,
+        tickets: 0,
+        repeatVisits: 0,
+        weekendVisits: 0,
+        morningVisits: 0,
+        afternoonVisits: 0,
+        grossProfit: 0
+      }
     ])
   );
 
   records.forEach((record) => {
-    const bucket = grouped.get(record[key]);
+    const bucket = grouped.get(record.monthLabel);
     if (!bucket) {
       return;
     }
 
     bucket.revenue += record.revenue;
-    bucket.customers += record.customers;
-    bucket.newCustomers += record.newCustomers;
-    bucket.returningCustomers += record.returningCustomers;
-    bucket.orders += record.orders;
+    bucket.tickets += record.tickets;
+    bucket.repeatVisits += record.repeatVisits;
+    bucket.weekendVisits += record.weekendVisits;
+    bucket.morningVisits += record.morningVisits;
+    bucket.afternoonVisits += record.afternoonVisits;
     bucket.grossProfit += record.grossProfit;
   });
 
@@ -291,43 +350,44 @@ function summarizeBy(records, key, order) {
 
 function buildOverallSummary(records, monthlySummary) {
   const totalRevenue = sum(records, "revenue");
-  const totalCustomers = sum(records, "customers");
-  const totalOrders = sum(records, "orders");
+  const totalTickets = sum(records, "tickets");
   const totalProfit = sum(records, "grossProfit");
   const firstMonthRevenue = monthlySummary[0].revenue;
   const lastMonthRevenue = monthlySummary[monthlySummary.length - 1].revenue;
   const growth = firstMonthRevenue === 0 ? 0 : (lastMonthRevenue - firstMonthRevenue) / firstMonthRevenue;
-  const returningRate = totalCustomers === 0 ? 0 : sum(records, "returningCustomers") / totalCustomers;
-  const averageDealSize = totalCustomers === 0 ? 0 : totalRevenue / totalCustomers;
-  const averageOrderValue = totalOrders === 0 ? 0 : totalRevenue / totalOrders;
+  const repeatRate = totalTickets === 0 ? 0 : sum(records, "repeatVisits") / totalTickets;
+  const weekendShare = totalTickets === 0 ? 0 : sum(records, "weekendVisits") / totalTickets;
+  const avgTicket = totalTickets === 0 ? 0 : totalRevenue / totalTickets;
+  const grossMargin = totalRevenue === 0 ? 0 : totalProfit / totalRevenue;
+  const morningShare = totalTickets === 0 ? 0 : sum(records, "morningVisits") / totalTickets;
+  const afternoonShare = totalTickets === 0 ? 0 : sum(records, "afternoonVisits") / totalTickets;
 
   return {
     totalRevenue,
-    totalCustomers,
-    totalOrders,
+    totalTickets,
     totalProfit,
     growth,
-    returningRate,
-    averageDealSize,
-    averageOrderValue,
+    repeatRate,
+    weekendShare,
+    avgTicket,
+    grossMargin,
+    morningShare,
+    afternoonShare,
     months: monthlySummary
   };
 }
 
-function buildRegionalSummary(records) {
-  const regionNames = [...new Set(records.map((record) => record.region))];
+function buildStoreSummary(records) {
+  const storeNames = [...new Set(records.map((record) => record.store))];
 
-  return regionNames
-    .map((regionName) => {
-      const recordsForRegion = records.filter((record) => record.region === regionName);
-      const monthlySummary = summarizeBy(
-        recordsForRegion,
-        "monthLabel",
-        monthDefinitions.map((month) => month.label)
-      );
-      const revenue = sum(recordsForRegion, "revenue");
-      const customers = sum(recordsForRegion, "customers");
-      const grossProfit = sum(recordsForRegion, "grossProfit");
+  return storeNames
+    .map((storeName) => {
+      const recordsForStore = records.filter((record) => record.store === storeName);
+      const monthlySummary = summarizeByMonth(recordsForStore);
+      const storeMeta = storeDefinitions.find((store) => store.name === storeName);
+      const revenue = sum(recordsForStore, "revenue");
+      const tickets = sum(recordsForStore, "tickets");
+      const repeatRate = tickets === 0 ? 0 : sum(recordsForStore, "repeatVisits") / tickets;
       const growth =
         monthlySummary[0].revenue === 0
           ? 0
@@ -335,26 +395,58 @@ function buildRegionalSummary(records) {
             monthlySummary[0].revenue;
 
       return {
-        region: regionName,
+        store: storeName,
+        borough: storeMeta.borough,
+        neighborhood: storeMeta.neighborhood,
+        format: storeMeta.format,
+        story: storeMeta.story,
         revenue,
-        customers,
+        tickets,
         growth,
-        grossProfit,
-        averageDealSize: customers === 0 ? 0 : revenue / customers
+        repeatRate,
+        avgTicket: tickets === 0 ? 0 : revenue / tickets,
+        grossProfit: sum(recordsForStore, "grossProfit"),
+        weekendShare: tickets === 0 ? 0 : sum(recordsForStore, "weekendVisits") / tickets,
+        morningShare: tickets === 0 ? 0 : sum(recordsForStore, "morningVisits") / tickets,
+        afternoonShare: tickets === 0 ? 0 : sum(recordsForStore, "afternoonVisits") / tickets
       };
     })
     .sort((left, right) => right.revenue - left.revenue);
 }
 
-function buildDimensionSummary(records, key) {
+function buildMenuSummary(records) {
+  const grouped = new Map(
+    Object.keys(storeDefinitions[0].menuMix).map((category) => [category, { name: category, revenue: 0, grossProfit: 0 }])
+  );
+
+  records.forEach((record) => {
+    Object.entries(record.menuMix).forEach(([category, share]) => {
+      const bucket = grouped.get(category);
+      bucket.revenue += record.revenue * share;
+      bucket.grossProfit += record.grossProfit * share;
+    });
+  });
+
+  const totalRevenue = sum(records, "revenue");
+
+  return Array.from(grouped.values())
+    .map((item) => ({
+      ...item,
+      share: totalRevenue === 0 ? 0 : item.revenue / totalRevenue
+    }))
+    .sort((left, right) => right.revenue - left.revenue);
+}
+
+function buildLocationSummary(records) {
+  const groupingKey = state.borough === "All NYC" ? "borough" : "neighborhood";
   const grouped = new Map();
 
   records.forEach((record) => {
-    if (!grouped.has(record[key])) {
-      grouped.set(record[key], { name: record[key], revenue: 0, grossProfit: 0 });
+    if (!grouped.has(record[groupingKey])) {
+      grouped.set(record[groupingKey], { name: record[groupingKey], revenue: 0, grossProfit: 0 });
     }
 
-    const bucket = grouped.get(record[key]);
+    const bucket = grouped.get(record[groupingKey]);
     bucket.revenue += record.revenue;
     bucket.grossProfit += record.grossProfit;
   });
@@ -369,22 +461,105 @@ function buildDimensionSummary(records, key) {
     .sort((left, right) => right.revenue - left.revenue);
 }
 
-function buildHeroHighlights(overallSummary, channelSummary, categorySummary) {
-  const topChannel = channelSummary[0];
-  const topCategory = categorySummary[0];
+function buildComparisonSummary() {
+  const cards = comparisonStoreNames.map((storeName, index) => {
+    const recordsForStore = cafeData.filter((record) => record.store === storeName);
+    const monthlySummary = summarizeByMonth(recordsForStore);
+    const revenue = sum(recordsForStore, "revenue");
+    const tickets = sum(recordsForStore, "tickets");
+    const repeatRate = tickets === 0 ? 0 : sum(recordsForStore, "repeatVisits") / tickets;
+    const morningShare = tickets === 0 ? 0 : sum(recordsForStore, "morningVisits") / tickets;
+    const afternoonShare = tickets === 0 ? 0 : sum(recordsForStore, "afternoonVisits") / tickets;
+    const grossMargin = revenue === 0 ? 0 : sum(recordsForStore, "grossProfit") / revenue;
+    const bestMonth = monthlySummary.reduce(
+      (best, month) => (month.revenue > best.revenue ? month : best),
+      monthlySummary[0]
+    );
+    const meta = storeDefinitions.find((store) => store.name === storeName);
+
+    return {
+      tone: index === 0 ? "accent" : "berry",
+      name: storeName,
+      format: meta.format,
+      story: meta.story,
+      revenue,
+      tickets,
+      avgTicket: tickets === 0 ? 0 : revenue / tickets,
+      repeatRate,
+      morningShare,
+      afternoonShare,
+      grossMargin,
+      bestMonth: bestMonth.key,
+      trafficPattern: morningShare >= afternoonShare ? "Morning rush" : "After-work rush"
+    };
+  });
+
+  const [starbucks, magnolia] = cards;
+  const combinedTickets = starbucks.tickets + magnolia.tickets;
+  const trafficLeadShare = combinedTickets === 0 ? 0 : starbucks.tickets / combinedTickets;
+  const avgTicketLift =
+    starbucks.avgTicket === 0 ? 0 : (magnolia.avgTicket - starbucks.avgTicket) / starbucks.avgTicket;
+
+  return {
+    cards,
+    avgTicketLift,
+    takeaway: `Starbucks at Moynihan wins the volume game, handling ${formatPercent(
+      trafficLeadShare
+    )} of the pair's visits through an all-day commuter flow. Magnolia converts fewer visits into richer baskets, with an average ticket ${formatPercent(
+      avgTicketLift
+    )} above Starbucks and a dessert-led margin profile that turns the station into an impulse-treat stop, not just a caffeine stop.`
+  };
+}
+
+function buildInsights(overallSummary, storeSummary, menuSummary, locationSummary, comparisonSummary) {
+  const topStore = storeSummary[0];
+  const fastestStore = [...storeSummary].sort((left, right) => right.growth - left.growth)[0];
+  const topMenu = menuSummary[0];
+  const topLocation = locationSummary[0];
+
+  return [
+    {
+      title: "Anchor Counter",
+      metric: `${topStore.store} | ${formatCurrencyCompact(topStore.revenue)}`,
+      body: `${topStore.store} sets the pace for the current view, so staffing, queue design, and attach-rate experiments here will move the portfolio fastest.`,
+      tone: "ink"
+    },
+    {
+      title: "Fastest Grower",
+      metric: `${fastestStore.store} | ${formatPercent(fastestStore.growth)}`,
+      body: `${fastestStore.store} is growing quickest over the six-month window, which suggests more headroom for local activations, seasonal drops, and social amplification.`,
+      tone: "sage"
+    },
+    {
+      title: "Menu Signal",
+      metric: `${topMenu.name} | ${formatPercent(topMenu.share)}`,
+      body: `${topMenu.name} drives the biggest share of modeled sales, so menu design should protect that category while using pastries and desserts as ticket-building companions.`,
+      tone: "accent"
+    },
+    {
+      title: "NYC Read",
+      metric: `${topLocation.name} | ${formatCurrencyCompact(topLocation.revenue)}`,
+      body: `${comparisonSummary.takeaway} In the broader view, ${topLocation.name} is where the strongest modeled revenue pool sits right now.`,
+      tone: "berry"
+    }
+  ];
+}
+
+function buildHeroHighlights(overallSummary, storeSummary, comparisonSummary) {
+  const topStore = storeSummary[0];
 
   return [
     {
       metric: formatCurrencyCompact(overallSummary.totalRevenue),
-      detail: `${formatPercent(overallSummary.growth)} revenue growth across the period`
+      detail: "Illustrative six-month cafe sales in the current NYC view"
     },
     {
-      metric: formatPercent(topChannel.share),
-      detail: `${topChannel.name} is the leading channel contribution`
+      metric: formatCurrencyCompact(topStore.revenue),
+      detail: `${topStore.store} is the leading storefront in scope`
     },
     {
-      metric: formatPercent(overallSummary.returningRate),
-      detail: `${topCategory.name} leads the mix while returning customers dominate`
+      metric: formatPercent(comparisonSummary.avgTicketLift),
+      detail: "Magnolia's average ticket sits above Starbucks at Moynihan"
     }
   ]
     .map(
@@ -401,27 +576,27 @@ function buildHeroHighlights(overallSummary, channelSummary, categorySummary) {
 function buildKpiCards(overallSummary) {
   const cards = [
     {
-      title: "Total Revenue",
+      title: "Total Cafe Sales",
       value: formatCurrencyCompact(overallSummary.totalRevenue),
-      subtitle: "Combined sales value across the selected portfolio.",
+      subtitle: "Combined modeled sales across the shops currently in view.",
       tone: "accent"
     },
     {
       title: "Period Growth",
       value: formatPercent(overallSummary.growth),
-      subtitle: "Change from the first month in view to the latest month.",
-      tone: "teal"
+      subtitle: "Change from October 2025 to March 2026.",
+      tone: "sage"
     },
     {
-      title: "Customer Volume",
-      value: formatNumberCompact(overallSummary.totalCustomers),
-      subtitle: `${formatPercent(overallSummary.returningRate)} of customers are returning accounts.`,
-      tone: "gold"
+      title: "Guest Visits",
+      value: formatNumberCompact(overallSummary.totalTickets),
+      subtitle: `${formatPercent(overallSummary.repeatRate)} of visits come from returning guests.`,
+      tone: "berry"
     },
     {
-      title: "Average Deal Size",
-      value: formatCurrencyCompact(overallSummary.averageDealSize),
-      subtitle: `${formatCurrencyCompact(overallSummary.averageOrderValue)} average revenue per order.`,
+      title: "Average Ticket",
+      value: formatCurrency(overallSummary.avgTicket),
+      subtitle: `${formatPercent(overallSummary.weekendShare)} of visits land on weekends.`,
       tone: "ink"
     }
   ];
@@ -468,8 +643,8 @@ function buildRevenueChart(monthlySummary) {
 
     return `
       <g>
-        <line x1="${padding.left}" x2="${width - padding.right}" y1="${y}" y2="${y}" stroke="rgba(19,36,54,0.11)" stroke-dasharray="4 8" />
-        <text x="${padding.left - 10}" y="${y + 4}" text-anchor="end" fill="#5f6f7c" font-size="12">${formatCurrencyAxis(value)}</text>
+        <line x1="${padding.left}" x2="${width - padding.right}" y1="${y}" y2="${y}" stroke="rgba(45,31,23,0.11)" stroke-dasharray="4 8" />
+        <text x="${padding.left - 10}" y="${y + 4}" text-anchor="end" fill="#6a564a" font-size="12">${formatCurrencyAxis(value)}</text>
       </g>
     `;
   });
@@ -478,8 +653,8 @@ function buildRevenueChart(monthlySummary) {
     .map(
       (point) => `
         <g>
-          <text x="${point.x}" y="${height - 14}" text-anchor="middle" fill="#5f6f7c" font-size="12">${point.key.replace(" 20", " '")}</text>
-          <circle cx="${point.x}" cy="${point.y}" r="5" fill="#fffaf1" stroke="#d85d41" stroke-width="3" />
+          <text x="${point.x}" y="${height - 14}" text-anchor="middle" fill="#6a564a" font-size="12">${point.shortLabel}</text>
+          <circle cx="${point.x}" cy="${point.y}" r="5" fill="#fffaf5" stroke="#8a5731" stroke-width="3" />
         </g>
       `
     )
@@ -487,27 +662,27 @@ function buildRevenueChart(monthlySummary) {
 
   return `
     <svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="revenue-chart-title revenue-chart-desc">
-      <title id="revenue-chart-title">Monthly revenue line chart</title>
-      <desc id="revenue-chart-desc">Revenue rises from ${formatCurrency(firstMonth.revenue)} in ${firstMonth.key} to ${formatCurrency(lastMonth.revenue)} in ${lastMonth.key}. The highest month is ${peakMonth.key} at ${formatCurrency(peakMonth.revenue)}.</desc>
+      <title id="revenue-chart-title">Monthly NYC cafe sales line chart</title>
+      <desc id="revenue-chart-desc">Sales rise from ${formatCurrency(firstMonth.revenue)} in ${firstMonth.key} to ${formatCurrency(lastMonth.revenue)} in ${lastMonth.key}. The highest month is ${peakMonth.key} at ${formatCurrency(peakMonth.revenue)}.</desc>
       <defs>
         <linearGradient id="revenueFill" x1="0%" x2="0%" y1="0%" y2="100%">
-          <stop offset="0%" stop-color="rgba(180,71,45,0.34)" />
-          <stop offset="100%" stop-color="rgba(180,71,45,0.04)" />
+          <stop offset="0%" stop-color="rgba(138,87,49,0.34)" />
+          <stop offset="100%" stop-color="rgba(138,87,49,0.04)" />
         </linearGradient>
       </defs>
       ${gridLines.join("")}
       <path d="${areaPath}" fill="url(#revenueFill)"></path>
-      <path d="${linePath}" fill="none" stroke="#b4472d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="${linePath}" fill="none" stroke="#8a5731" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
       ${labels}
     </svg>
   `;
 }
 
-function buildCustomerChart(monthlySummary) {
+function buildTrafficChart(monthlySummary) {
   const width = 720;
   const height = 320;
   const padding = { top: 26, right: 18, bottom: 46, left: 56 };
-  const maxTotal = Math.max(...monthlySummary.map((month) => month.customers));
+  const maxTotal = Math.max(...monthlySummary.map((month) => month.tickets));
   const chartWidth = width - padding.left - padding.right;
   const chartHeight = height - padding.top - padding.bottom;
   const barWidth = Math.min(54, chartWidth / monthlySummary.length - 18);
@@ -515,17 +690,17 @@ function buildCustomerChart(monthlySummary) {
   const bars = monthlySummary
     .map((month, index) => {
       const x = padding.left + (chartWidth / monthlySummary.length) * index + 16;
-      const newHeight = (month.newCustomers / maxTotal) * chartHeight;
-      const returningHeight = (month.returningCustomers / maxTotal) * chartHeight;
+      const morningHeight = (month.morningVisits / maxTotal) * chartHeight;
+      const afternoonHeight = (month.afternoonVisits / maxTotal) * chartHeight;
       const baseY = height - padding.bottom;
-      const returningY = baseY - returningHeight;
-      const newY = returningY - newHeight;
+      const morningY = baseY - morningHeight;
+      const afternoonY = morningY - afternoonHeight;
 
       return `
         <g>
-          <rect x="${x}" y="${returningY}" width="${barWidth}" height="${returningHeight}" rx="12" fill="url(#returningPattern)" stroke="#0f665d" stroke-width="1.5"></rect>
-          <rect x="${x}" y="${newY}" width="${barWidth}" height="${newHeight}" rx="12" fill="url(#newPattern)" stroke="#b4472d" stroke-width="1.5"></rect>
-          <text x="${x + barWidth / 2}" y="${height - 14}" text-anchor="middle" fill="#5f6f7c" font-size="12">${month.key.replace(" 20", " '")}</text>
+          <rect x="${x}" y="${morningY}" width="${barWidth}" height="${morningHeight}" rx="12" fill="url(#morningPattern)" stroke="#8a5731" stroke-width="1.5"></rect>
+          <rect x="${x}" y="${afternoonY}" width="${barWidth}" height="${afternoonHeight}" rx="12" fill="url(#afternoonPattern)" stroke="#a34d46" stroke-width="1.5"></rect>
+          <text x="${x + barWidth / 2}" y="${height - 14}" text-anchor="middle" fill="#6a564a" font-size="12">${month.shortLabel}</text>
         </g>
       `;
     })
@@ -537,25 +712,25 @@ function buildCustomerChart(monthlySummary) {
 
     return `
       <g>
-        <line x1="${padding.left}" x2="${width - padding.right}" y1="${y}" y2="${y}" stroke="rgba(19,36,54,0.11)" stroke-dasharray="4 8" />
-        <text x="${padding.left - 10}" y="${y + 4}" text-anchor="end" fill="#5f6f7c" font-size="12">${formatNumberCompact(value)}</text>
+        <line x1="${padding.left}" x2="${width - padding.right}" y1="${y}" y2="${y}" stroke="rgba(45,31,23,0.11)" stroke-dasharray="4 8" />
+        <text x="${padding.left - 10}" y="${y + 4}" text-anchor="end" fill="#6a564a" font-size="12">${formatNumberCompact(value)}</text>
       </g>
     `;
   });
 
   return `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="customer-chart-title customer-chart-desc">
-      <title id="customer-chart-title">New and returning customer stacked bar chart</title>
-      <desc id="customer-chart-desc">Each month shows total customers split into new and returning segments. Returning customers make up the larger share throughout the period.</desc>
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="traffic-chart-title traffic-chart-desc">
+      <title id="traffic-chart-title">Morning rush and after-work cafe visits</title>
+      <desc id="traffic-chart-desc">Each month stacks morning visits and after-work visits. Morning demand remains the larger share, while later visits swell around holiday and treat-heavy periods.</desc>
       <defs>
-        <pattern id="newPattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="8" height="8" fill="#f6d1c8"></rect>
-          <rect width="3" height="8" fill="#b4472d"></rect>
+        <pattern id="morningPattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#f0d9be"></rect>
+          <rect width="3" height="8" fill="#8a5731"></rect>
         </pattern>
-        <pattern id="returningPattern" width="8" height="8" patternUnits="userSpaceOnUse">
-          <rect width="8" height="8" fill="#d3ece8"></rect>
-          <circle cx="2" cy="2" r="1.4" fill="#0f665d"></circle>
-          <circle cx="6" cy="6" r="1.4" fill="#0f665d"></circle>
+        <pattern id="afternoonPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="8" fill="#f5d3cf"></rect>
+          <circle cx="2" cy="2" r="1.4" fill="#a34d46"></circle>
+          <circle cx="6" cy="6" r="1.4" fill="#a34d46"></circle>
         </pattern>
       </defs>
       ${gridLines.join("")}
@@ -564,17 +739,18 @@ function buildCustomerChart(monthlySummary) {
   `;
 }
 
-function buildRegionRows(regionalSummary) {
-  return regionalSummary
+function buildStoreRows(storeSummary) {
+  return storeSummary
     .map(
       (item) => `
         <tr>
-          <th scope="row">${item.region}</th>
+          <th scope="row">${item.store}</th>
+          <td>${item.neighborhood}</td>
+          <td><span class="store-format">${item.format}</span></td>
           <td>${formatCurrencyCompact(item.revenue)}</td>
           <td><span class="growth-pill">${formatPercent(item.growth)}</span></td>
-          <td>${formatNumberCompact(item.customers)}</td>
-          <td>${formatCurrencyCompact(item.averageDealSize)}</td>
-          <td>${formatCurrencyCompact(item.grossProfit)}</td>
+          <td>${formatCurrency(item.avgTicket)}</td>
+          <td><span class="repeat-pill">${formatPercent(item.repeatRate)}</span></td>
         </tr>
       `
     )
@@ -585,7 +761,7 @@ function buildDriverCards(summary, tone) {
   return summary
     .map(
       (item) => `
-        <article class="driver-item" data-tone="${tone}" role="listitem" aria-label="${item.name}: ${formatPercent(item.share)} share, ${formatCurrencyCompact(item.revenue)} revenue, ${formatCurrencyCompact(item.grossProfit)} gross profit.">
+        <article class="driver-item" data-tone="${tone}" role="listitem" aria-label="${item.name}: ${formatPercent(item.share)} share, ${formatCurrencyCompact(item.revenue)} sales, ${formatCurrencyCompact(item.grossProfit)} profit.">
           <header>
             <strong>${item.name}</strong>
             <span>${formatPercent(item.share)}</span>
@@ -593,62 +769,46 @@ function buildDriverCards(summary, tone) {
           <div class="driver-track">
             <span style="width: ${Math.max(item.share * 100, 4)}%"></span>
           </div>
-          <p>${formatCurrencyCompact(item.revenue)} in revenue and ${formatCurrencyCompact(item.grossProfit)} in gross profit.</p>
+          <p>${formatCurrencyCompact(item.revenue)} in sales and ${formatCurrencyCompact(item.grossProfit)} in gross profit.</p>
         </article>
       `
     )
     .join("");
 }
 
-function buildInsights(overallSummary, regionalSummary, channelSummary, categorySummary) {
-  const topRegion = regionalSummary[0];
-  const fastestRegion = [...regionalSummary].sort((left, right) => right.growth - left.growth)[0];
-  const topChannel = channelSummary[0];
-  const topCategory = categorySummary[0];
+function buildComparisonCards(comparisonSummary) {
+  return comparisonSummary.cards
+    .map(
+      (item) => `
+        <article class="comparison-card" data-tone="${item.tone}" role="listitem">
+          <p class="comparison-label">${item.format}</p>
+          <h3>${item.name}</h3>
+          <p class="comparison-body">${item.story}</p>
+          <div class="comparison-stats">
+            <div class="comparison-stat">
+              <span>Sales</span>
+              <strong>${formatCurrencyCompact(item.revenue)}</strong>
+            </div>
+            <div class="comparison-stat">
+              <span>Avg ticket</span>
+              <strong>${formatCurrency(item.avgTicket)}</strong>
+            </div>
+            <div class="comparison-stat">
+              <span>Repeat share</span>
+              <strong>${formatPercent(item.repeatRate)}</strong>
+            </div>
+            <div class="comparison-stat">
+              <span>Peak pattern</span>
+              <strong>${item.trafficPattern}</strong>
+            </div>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+}
 
-  const insights = [
-    {
-      title: "Anchor Market",
-      metric: `${topRegion.region} | ${formatCurrencyCompact(topRegion.revenue)}`,
-      body: `${topRegion.region} contributes the largest revenue footprint, making it the strongest base for retention, upsell, and account expansion programs.`,
-      tone: "ink"
-    },
-    {
-      title: "Fastest Growth Pocket",
-      metric: `${fastestRegion.region} | ${formatPercent(fastestRegion.growth)}`,
-      body: `${fastestRegion.region} is growing fastest over the period, which points to momentum worth supporting with targeted pipeline and enablement investment.`,
-      tone: "teal"
-    },
-    {
-      title: "Go-To-Market Lever",
-      metric: `${topChannel.name} | ${formatPercent(topChannel.share)}`,
-      body: `${topChannel.name} generates the biggest revenue share, signaling that the current sales motion is working best when buyers engage through this channel mix.`,
-      tone: "accent"
-    },
-    {
-      title: "Product Opportunity",
-      metric: `${topCategory.name} | ${formatCurrencyCompact(topCategory.grossProfit)}`,
-      body: `${topCategory.name} delivers the strongest gross profit pool, making it the clearest category to prioritize for strategic campaigns and cross-sell plays.`,
-      tone: "gold"
-    }
-  ];
-
-  if (state.region !== "All Regions") {
-    insights[0] = {
-      title: "Regional Revenue Outlook",
-      metric: `${state.region} | ${formatPercent(overallSummary.growth)}`,
-      body: `${state.region} grew ${formatPercent(overallSummary.growth)} from July 2025 to February 2026, confirming a healthy revenue trajectory in this market.`,
-      tone: "ink"
-    };
-
-    insights[1] = {
-      title: "Customer Quality Signal",
-      metric: `${formatPercent(overallSummary.returningRate)} returning`,
-      body: `Returning customers account for the majority of this region's customer base, which supports a strategy built on renewal strength and expansion revenue.`,
-      tone: "teal"
-    };
-  }
-
+function buildInsightCards(insights) {
   return insights
     .map(
       (insight) => `
@@ -662,44 +822,39 @@ function buildInsights(overallSummary, regionalSummary, channelSummary, category
     .join("");
 }
 
-function buildViewStatus(overallSummary, regionalSummary) {
-  const regionCount = regionalSummary.length;
-  const regionLabel = regionCount === 1 ? "1 region" : `${regionCount} regions`;
-  const scopeLabel = state.region === "All Regions" ? "all regions" : state.region;
+function buildViewStatus(overallSummary, storeSummary) {
+  const scopeLabel = state.borough === "All NYC" ? "all NYC storefronts" : `${state.borough} storefronts`;
+  const storeLabel = storeSummary.length === 1 ? "1 shop" : `${storeSummary.length} shops`;
 
-  return `Dashboard updated for ${scopeLabel}. The current view covers ${regionLabel}, ${formatCurrencyCompact(
+  return `Dashboard updated for ${scopeLabel}. The current view covers ${storeLabel}, ${formatCurrencyCompact(
     overallSummary.totalRevenue
-  )} in revenue, and ${formatNumberCompact(overallSummary.totalCustomers)} customers.`;
+  )} in sales, and ${formatNumberCompact(overallSummary.totalTickets)} guest visits.`;
 }
 
-function buildRevenueSummary(monthlySummary) {
-  const firstMonth = monthlySummary[0];
-  const lastMonth = monthlySummary[monthlySummary.length - 1];
+function buildRevenueSummary(monthlySummary, storeSummary) {
   const peakMonth = monthlySummary.reduce((best, month) => (month.revenue > best.revenue ? month : best), monthlySummary[0]);
   const lowMonth = monthlySummary.reduce((best, month) => (month.revenue < best.revenue ? month : best), monthlySummary[0]);
-  const growth = firstMonth.revenue === 0 ? 0 : (lastMonth.revenue - firstMonth.revenue) / firstMonth.revenue;
+  const topStore = storeSummary[0];
 
-  return `${peakMonth.key} records the highest revenue at ${formatCurrency(
+  return `${peakMonth.key} is the strongest sales month at ${formatCurrency(
     peakMonth.revenue
-  )}, while ${lowMonth.key} is the lowest at ${formatCurrency(
+  )}, while ${lowMonth.key} is the softest at ${formatCurrency(
     lowMonth.revenue
-  )}. The period ends ${formatPercent(growth)} above the opening month.`;
+  )}. ${topStore.store} anchors the current view with the largest storefront revenue base.`;
 }
 
-function buildCustomerSummary(monthlySummary) {
-  const latestMonth = monthlySummary[monthlySummary.length - 1];
-  const peakNewMonth = monthlySummary.reduce(
-    (best, month) => (month.newCustomers > best.newCustomers ? month : best),
+function buildTrafficSummary(monthlySummary, comparisonSummary) {
+  const totalMorning = sum(monthlySummary, "morningVisits");
+  const totalAfternoon = sum(monthlySummary, "afternoonVisits");
+  const morningShare = totalMorning + totalAfternoon === 0 ? 0 : totalMorning / (totalMorning + totalAfternoon);
+  const peakAfternoonMonth = monthlySummary.reduce(
+    (best, month) => (month.afternoonVisits > best.afternoonVisits ? month : best),
     monthlySummary[0]
   );
-  const returningShare =
-    latestMonth.customers === 0 ? 0 : latestMonth.returningCustomers / latestMonth.customers;
 
-  return `${peakNewMonth.key} has the strongest new-customer month at ${formatNumber(
-    peakNewMonth.newCustomers
-  )}. In ${latestMonth.key}, total customers reach ${formatNumber(
-    latestMonth.customers
-  )}, with ${formatPercent(returningShare)} returning customers.`;
+  return `${formatPercent(morningShare)} of tracked visits happen during the morning rush. ${
+    peakAfternoonMonth.key
+  } has the largest after-work crowd, and the Moynihan comparison reinforces the pattern: Starbucks is commute-led, while Magnolia leans later in the day.`;
 }
 
 function buildRevenueDataTable(monthlySummary) {
@@ -726,7 +881,7 @@ function buildRevenueDataTable(monthlySummary) {
       <thead>
         <tr>
           <th scope="col">Month</th>
-          <th scope="col">Revenue</th>
+          <th scope="col">Sales</th>
           <th scope="col">MoM change</th>
         </tr>
       </thead>
@@ -735,15 +890,15 @@ function buildRevenueDataTable(monthlySummary) {
   `;
 }
 
-function buildCustomerDataTable(monthlySummary) {
+function buildTrafficDataTable(monthlySummary) {
   const rows = monthlySummary
     .map(
       (month) => `
         <tr>
           <th scope="row">${month.key}</th>
-          <td>${formatNumber(month.newCustomers)}</td>
-          <td>${formatNumber(month.returningCustomers)}</td>
-          <td>${formatNumber(month.customers)}</td>
+          <td>${formatNumber(month.morningVisits)}</td>
+          <td>${formatNumber(month.afternoonVisits)}</td>
+          <td>${formatNumber(month.tickets)}</td>
         </tr>
       `
     )
@@ -754,9 +909,9 @@ function buildCustomerDataTable(monthlySummary) {
       <thead>
         <tr>
           <th scope="col">Month</th>
-          <th scope="col">New</th>
-          <th scope="col">Returning</th>
-          <th scope="col">Total</th>
+          <th scope="col">Morning rush</th>
+          <th scope="col">After-work</th>
+          <th scope="col">Total visits</th>
         </tr>
       </thead>
       <tbody>${rows}</tbody>
@@ -770,6 +925,14 @@ function sum(records, key) {
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
+}
+
+function roundCurrency(value) {
+  return Math.round(value);
+}
+
+function roundCount(value) {
+  return Math.round(value);
 }
 
 function formatCurrency(value) {
